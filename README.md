@@ -1,24 +1,31 @@
 # Job Application Pipeline
 
-Three skills and a Notion pipeline that take over once you've found a job posting: screening, tailoring, tracking and interview prep, all the way to the offer.
+For anyone actively looking for a job.
 
-It doesn't find jobs for you. You bring the posting. It handles everything after that.
+Searching is only half the work. After that come screening, tailoring, tracking, follow-ups and interview prep for every role, and that's where most of the hours go. This pipeline hands all of it to your AI assistant.
 
-Built and used with Claude, and tested in ChatGPT too. Any AI assistant that can read instructions and connect to Notion can run it.
+**You have one job: search, and paste the link.** Everything after that is handled.
 
-**380 applications. 25 interviews. 14 second rounds. 6 finals. 1 offer.**
+It's three skills and a Notion pipeline. Built and used with Claude, and tested in ChatGPT. Any AI assistant that can read instructions and connect to Notion can run it.
 
-I lost my Product Marketing Manager role in June 2026 and ran the whole search with AI and Notion. The AI screened every posting, tailored every resume, prepped every interview and logged everything to Notion. Six months later I signed with the company I wanted.
+## What it helped with
 
-This repo is that system, with my personal data taken out so you can plug in your own.
+Used across a full six-month search, from first posting to signed offer:
+
+- **About 7% of applications became interviews.** Cold applications on their own were closer to 1.6%.
+- **56% of first interviews led to a second round.**
+- **Warm routes converted about 6x better than cold** in a mid-search check: 10% vs 1.6%. The tracker measures this for you from day one.
+
+---
 
 ## How to start, every day
 
 1. Search LinkedIn (or any job board) for **your most important keyword**, e.g. `Product Marketing Manager`.
-2. Filter to **jobs posted in the last 24 hours**. Fresh postings get read. Old ones are buried.
-3. Paste each posting into your assistant. It screens it, tailors your resume and logs it.
-
-Setup takes about 20 minutes, see below.
+2. Filter to **jobs posted in the last 24 hours**. Fresh postings get read. Week-old ones already have hundreds of applicants.
+3. Paste each link into your assistant: *"Here's a job: [link]"*.
+4. It checks you haven't applied before, reads the full description, flags knockouts and tells you **apply**, **apply warm** or **skip**. If it's a yes, you get a tailored one-page PDF.
+5. Apply, then say *"I applied"* so it's logged.
+6. Once a week, ask *"Show me my funnel"* and fix the weakest step.
 
 ---
 
@@ -26,71 +33,108 @@ Setup takes about 20 minutes, see below.
 
 | Skill | What it does | You say |
 |---|---|---|
-| **job-resume-tailor** | Checks Notion so you never apply twice, screens the posting for knockouts, scores the fit, picks your best base resume and tailors it to one page | *"Here's a job: [link or paste]"* |
+| **job-resume-tailor** | Checks Notion so you never apply twice, screens the posting for knockouts, scores the fit, picks your best base resume and tailors it to one page | *"Here's a job: [link]"* |
 | **job-application-tracker** | Logs every application to Notion, updates statuses, and reports your funnel from applied to offer | *"I applied to X"*, *"Show me my funnel"* |
 | **job-interview-prep** | Works out which round you're in, researches the company, writes Q&A matched to the job description, and carries prep forward from round to round | *"Prep me for my call with X on Thursday"* |
 
-And the Notion side:
+And in Notion:
 
 | Database | What it holds |
 |---|---|
 | **Job Application Tracker** | One row per role you screened: status, fit score, tier, knockouts, warm route, furthest stage reached |
 | **Interviews** | One row per interview: date, round, outcome |
 
-## The funnel
+---
 
-The tracker skill reports your search as a funnel, straight from Notion:
+## Setup (about 30 minutes, once)
+
+### 1. Create a dedicated project for your job search
+
+In Claude or ChatGPT, create a **Project** just for this, e.g. "Job search". Do all your job search chats inside it.
+
+Why: a project keeps everything in one place. Your base resumes, your rules and your history stay in its context, so the assistant knows your background in every chat without you explaining it again. It also keeps job search chats out of the rest of your work.
+
+In the project's instructions, add a few lines about you: target roles, where you can work, languages, salary range, and anything you'd never want claimed on a resume.
+
+### 2. Set up Notion
+
+Connect Notion to your assistant, install the tracker skill (step 5), then say:
+
+> *"Set up my job search in Notion."*
+
+It creates both databases with the right fields. To do it by hand instead, follow [`notion/SETUP.md`](notion/SETUP.md).
+
+### 3. Write your base resumes
+
+This is the step that makes the biggest difference, so it's explained in full below: [Base resumes: when, why and how](#base-resumes-when-why-and-how).
+
+### 4. Fill in the setup block in each skill
+
+Each `SKILL.md` opens with a short **Your setup** section: your name, location, knockouts, Notion links, salary range. Replace every `{{PLACEHOLDER}}`.
+
+### 5. Install the skills
+
+- **Claude:** upload the zips from `dist/` as skills (Settings → Capabilities → Skills). In Claude Code, copy the folders in `skills/` into `~/.claude/skills/`.
+- **ChatGPT:** in your job search Project (or a custom GPT), connect Notion and add the three `SKILL.md` files as project files or paste them into the instructions.
+- **Anything else:** each `SKILL.md` is plain Markdown. Give it to your assistant as instructions.
+
+---
+
+## Base resumes: when, why and how
+
+### Why bases at all
+
+Tailoring from a blank page every time is slow, and it's how mistakes creep in: a number changes, a tool gets added you never used. Tailoring from a strong, finished resume that's already close to the role means changing only a few lines, so it's fast and it stays accurate.
+
+### When to make more than one
+
+Make a separate base for each **kind of role** where one CV can't honestly fit both. The test: if you'd have to rewrite your profile and reorder most of your bullets to fit the posting, that's a different base.
+
+For example, a marketer might have:
+
+| Base | For roles like |
+|---|---|
+| A: Marketing Manager | Demand gen, campaigns, events, growth |
+| B: Product Marketing | PMM, positioning, launches, sales enablement |
+| C: Partner Marketing | Channel, partner programmes, alliances |
+
+Start with **one or two**. Add another only when postings keep coming in that neither fits. More than five gets hard to keep up to date.
+
+### How to make them
+
+1. Start from your best current CV.
+2. For each role type, copy [`base-template.md`](skills/job-resume-tailor/references/base-template.md) to `base-a.md`, `base-b.md` and so on, in `skills/job-resume-tailor/references/`.
+3. Write each one as a **finished one-page resume** you'd happily send unchanged: a headline for that role type, a profile, skills in the order that role cares about, and bullets that lead with results.
+4. Put extra true bullets that don't fit any base into [`content-bank.md`](skills/job-resume-tailor/references/content-bank.md). The tailor pulls from there when a posting asks for something specific.
+5. Fill in the base table in the tailor's `SKILL.md` (Step 6) so it knows which base is for what.
+6. Test: paste three real postings and check it picks the base you would have picked.
+
+Only include what you can defend out loud in an interview.
+
+### Why Markdown, not PDF
+
+Keep your bases as `.md` text files, not PDFs or Word documents:
+
+- **The assistant reads only the base it needs.** It picks the base first, then opens that one small file. It doesn't have to load every resume, or re-read a full PDF, every time you paste a job. That's faster, cheaper, and leaves more room for the actual posting.
+- **The text is exact.** PDFs often come out of text extraction with broken lines and lost formatting. A Markdown file is the exact wording you approved, so nothing drifts.
+- **Easy to update.** Change one bullet in one file, and every future resume picks it up.
+
+The PDF is the **output**, built fresh for each application from the Markdown. If you want every PDF to look exactly the same, describe your layout once (fonts, margins, section order) in the tailor's Step 9, or keep a small script in your project that turns a base into a PDF, and the assistant only changes the text.
+
+---
+
+## The funnel
 
 ```
 Screened  →  Applied  →  First interview  →  Round 2  →  Final  →  Offer
 ```
 
-Two things I learned the hard way, both built into the setup:
+Two things built into the setup that are easy to miss:
 
-1. **Log the furthest stage on the application itself.** Interviews get missed, calendars get cleared, and six months later you can't count how many finals you had. The tracker has a `Furthest Stage` field, and the skills update it every time something moves.
-2. **Tick `Warm Route` on every application.** Mine converted to interviews at 10% when someone introduced me, against 1.6% cold. You only find that out if you track it from day one.
+1. **The furthest stage is logged on the application itself.** Interviews get missed and calendars get cleared, and months later you can't count how far you got. `Furthest Stage` only ever moves forward, so the funnel stays honest.
+2. **`Warm Route` gets ticked on every application.** It's usually the biggest lever in a job search, and you only see it if you track it from day one.
 
 See [`notion/FUNNEL.md`](notion/FUNNEL.md) for how each stage is counted.
-
----
-
-## Setup (about 20 minutes)
-
-### 1. Set up Notion
-
-Easiest: connect Notion to your AI assistant, install the tracker skill, then say:
-
-> *"Set up my job search in Notion."*
-
-The skill creates both databases with the right fields. To do it by hand instead, follow [`notion/SETUP.md`](notion/SETUP.md).
-
-### 2. Write your base resumes
-
-Strong tailoring starts from a strong base, not a blank page. Write 2 to 5 one-page base resumes, one for each kind of role you go for (for example: Product Marketing, Marketing Manager, Partner Marketing). Use [`skills/job-resume-tailor/references/base-template.md`](skills/job-resume-tailor/references/base-template.md) as the shape.
-
-Only put in achievements you can defend out loud in an interview.
-
-### 3. Fill in the setup block in each skill
-
-Each `SKILL.md` opens with a short **Your setup** section: your name, location, knockouts, Notion links, salary range. Replace every `{{PLACEHOLDER}}`.
-
-### 4. Install the skills
-
-**Claude:** upload the ready-made zips from `dist/` as skills (Settings → Capabilities → Skills). In Claude Code, copy the folders in `skills/` into `~/.claude/skills/`.
-
-**ChatGPT:** create a Project (or a custom GPT), connect Notion, and paste the three `SKILL.md` files into its instructions or add them as files.
-
-**Anything else:** each `SKILL.md` is plain Markdown. Give it to your assistant as instructions.
-
-### 5. Start every day the same way
-
-1. **Find fresh postings.** On LinkedIn (or any job board), search for your single most important keyword, for example `Product Marketing Manager`, and filter to **posted in the last 24 hours**. Early applicants get read. Week-old postings already have hundreds of applicants.
-2. **Paste each posting** into your assistant: *"Here's a job: [link or paste]"*.
-3. **Let the screen decide.** It checks you haven't applied before, reads the full description, flags knockouts and tells you to apply, apply warm, or skip.
-4. **Apply with the tailored PDF**, then say *"I applied"* so it's logged.
-5. **Once a week**, ask *"Show me my funnel"* and fix the weakest step.
-
-That's it. The AI takes it from there.
 
 ---
 
@@ -100,14 +144,12 @@ That's it. The AI takes it from there.
 - **Never invent anything.** No tools, metrics or experience you don't have. Every claim on a resume has to survive an interview question.
 - **Notion is the single source of truth.** No side spreadsheets.
 - **One page, PDF only.**
-- **Log skips too.** Your knockout filters stay reviewable, and you can see which ones cost you the most roles.
+- **Log skips too.** You'll see which filters cost you the most roles.
 
 ## What it doesn't do
 
-It doesn't apply for you. You still send every application yourself, and you still do the interviews. The system does the screening, tailoring, tracking and prep, so your energy goes into the conversations, which is where jobs actually get won.
+It doesn't find jobs and it doesn't apply for you. You search, you send, and you do the interviews. Everything in between is handled, so your energy goes into the conversations, which is where jobs actually get won.
 
 ---
 
-Built by [Islam Elsaeed](https://www.linkedin.com/in/islam-el-saeed). Product marketer, rebuilding product marketing with AI.
-
-MIT licensed. Fork it, change it, make it yours. If it helps you land something, I'd love to hear about it.
+Built by [Islam Elsaeed](https://www.linkedin.com/in/islam-el-saeed). MIT licensed: fork it, change it, make it yours. If it helps you land something, I'd love to hear about it.
