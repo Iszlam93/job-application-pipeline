@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <rect width="960" height="270" rx="16" fill="#ffffff"/>
+  <text x="40" y="48" font-size="20" font-weight="700" fill="#1d1d1f">You do one thing. The pipeline does the rest.</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9a9aa0"/></marker></defs>
+  <!-- you -->
+  <rect x="40" y="90" width="160" height="120" rx="12" fill="#1d1d1f"/>
+  <text x="120" y="128" font-size="13" fill="#bdbdc2" text-anchor="middle">YOU</text>
+  <text x="120" y="156" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Search and</text>
+  <text x="120" y="178" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">paste the link</text>
+  <line x1="204" y1="150" x2="236" y2="150" stroke="#9a9aa0" stroke-width="2" marker-end="url(#a)"/>
+  <!-- steps -->
+  <g font-size="15" font-weight="700" fill="#1d1d1f" text-anchor="middle">
+    <rect x="240" y="90" width="150" height="120" rx="12" fill="#eef1fb" stroke="#c9d2f3"/>
+    <text x="315" y="140">Screen</text><text x="315" y="162" font-size="12" font-weight="400" fill="#5f5f64">apply, warm or skip</text>
+    <rect x="410" y="90" width="150" height="120" rx="12" fill="#eef1fb" stroke="#c9d2f3"/>
+    <text x="485" y="140">Tailor</text><text x="485" y="162" font-size="12" font-weight="400" fill="#5f5f64">one-page PDF</text>
+    <rect x="580" y="90" width="150" height="120" rx="12" fill="#eef1fb" stroke="#c9d2f3"/>
+    <text x="655" y="140">Track</text><text x="655" y="162" font-size="12" font-weight="400" fill="#5f5f64">Notion funnel</text>
+    <rect x="750" y="90" width="170" height="120" rx="12" fill="#eef1fb" stroke="#c9d2f3"/>
+    <text x="835" y="140">Prep</text><text x="835" y="162" font-size="12" font-weight="400" fill="#5f5f64">every interview round</text>
+  </g>
+  <line x1="392" y1="150" x2="406" y2="150" stroke="#9a9aa0" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="562" y1="150" x2="576" y2="150" stroke="#9a9aa0" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="732" y1="150" x2="746" y2="150" stroke="#9a9aa0" stroke-width="2" marker-end="url(#a)"/>
+  <text x="580" y="250" font-size="13" fill="#5f5f64" text-anchor="middle">job-resume-tailor  ·  job-application-tracker  ·  job-interview-prep</text>
+</svg>

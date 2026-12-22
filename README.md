@@ -6,15 +6,34 @@ Searching is only half the work. After that come screening, tailoring, tracking,
 
 **You have one job: search, and paste the link.** Everything after that is handled.
 
+<p align="center"><img src="assets/pipeline.svg" alt="You search and paste the link. The pipeline screens, tailors, tracks and preps." width="100%"></p>
+
 It's three skills and a Notion pipeline. Built and used with Claude, and tested in ChatGPT. Any AI assistant that can read instructions and connect to Notion can run it.
+
+## Download
+
+**Using Claude?** Download the three skills, one click each:
+
+| Skill | Download |
+|---|---|
+| Resume tailor | [job-resume-tailor.zip](https://github.com/Iszlam93/job-application-pipeline/raw/main/dist/job-resume-tailor.zip) |
+| Application tracker | [job-application-tracker.zip](https://github.com/Iszlam93/job-application-pipeline/raw/main/dist/job-application-tracker.zip) |
+| Interview prep | [job-interview-prep.zip](https://github.com/Iszlam93/job-application-pipeline/raw/main/dist/job-interview-prep.zip) |
+
+Then in Claude go to **Settings → Capabilities → Skills → Upload skill** and upload each zip.
+
+**Using ChatGPT or something else?** Download everything at once: click the green **Code** button at the top of this page, then **Download ZIP**. Unzip it and use the three `SKILL.md` files in the `skills` folder.
+
+Then follow [Setup](#setup-about-30-minutes-once) below.
 
 ## What it helped with
 
 Used across a full six-month search, from first posting to signed offer:
 
-- **About 7% of applications became interviews.** Cold applications on their own were closer to 1.6%.
-- **56% of first interviews led to a second round.**
-- **Warm routes converted about 6x better than cold** in a mid-search check: 10% vs 1.6%. The tracker measures this for you from day one.
+- **Almost 2 in 3 applications got no reply at all.** That's normal, and it's why speed and volume matter.
+- **Of the companies that did reply, about 1 in 5 invited me to interview.**
+- **More than half of first interviews led to a second round.**
+- **Warm introductions converted about 6x better than cold applications.** The tracker measures this from day one.
 
 ---
 
@@ -74,7 +93,7 @@ Each `SKILL.md` opens with a short **Your setup** section: your name, location, 
 
 ### 5. Install the skills
 
-- **Claude:** upload the zips from `dist/` as skills (Settings → Capabilities → Skills). In Claude Code, copy the folders in `skills/` into `~/.claude/skills/`.
+- **Claude:** upload the three zips from [Download](#download) as skills (Settings → Capabilities → Skills → Upload skill). In Claude Code, copy the folders in `skills/` into `~/.claude/skills/`.
 - **ChatGPT:** in your job search Project (or a custom GPT), connect Notion and add the three `SKILL.md` files as project files or paste them into the instructions.
 - **Anything else:** each `SKILL.md` is plain Markdown. Give it to your assistant as instructions.
 
