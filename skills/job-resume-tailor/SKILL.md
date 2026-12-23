@@ -13,8 +13,9 @@ Replace every `{{PLACEHOLDER}}` before using this skill.
 - Contact line: `{{CITY, COUNTRY | EMAIL | PHONE | LINKEDIN URL}}`
 - Where you can work: `{{e.g. Amsterdam area hybrid, or remote within the EU}}`
 - Languages you speak, and how well: `{{e.g. English (fluent), Arabic (native)}}`
+- Your knockouts (always skip): `{{e.g. fluent German required, needs visa sponsorship, on-site more than 1 hour away, Director level}}`
 - Tracker database: `{{TRACKER_DATA_SOURCE_URL}}`
-- Experience Log (optional): `{{EXPERIENCE_LOG_DATA_SOURCE_URL}}`
+- Experience Log (optional, delete this line if you don't use one): `{{EXPERIENCE_LOG_DATA_SOURCE_URL}}`
 - Your bases: list each file in `references/` and the roles it's for (see Step 5)
 - Your accuracy constraints: see the section near the end of this file
 
@@ -35,6 +36,8 @@ If the Notion connector isn't available, say so and ask whether to go ahead with
 Read the whole job description before giving any verdict. If the link won't load, try another route (a browser, the company's careers page, a job board copy) or ask the user to paste it. Never judge a role from the company name or title alone.
 
 ## Step 3: Knockout screen
+
+Check the posting against **Your knockouts** in the setup block first, then against these general ones:
 
 | Knockout | What to look for |
 |---|---|
@@ -114,8 +117,9 @@ Sending a strong base unchanged is fine when the fit is obvious. Twenty minutes 
 - **One page. PDF only.** Keep the Word file as a working copy, but never deliver it.
 - Clean, single-column, ATS-readable layout. No tables, text boxes, icons or photos.
 - Body text 10 to 11 pt. If it runs over a page, cut a bullet. Never shrink the font or the margins to make it fit.
-- Convert to PDF, then **confirm it's exactly one page**, and re-read the extracted text against your accuracy constraints. Every round of edits is a chance for a wrong claim to slip in.
-- File name: `{{YourName}}_Resume_{{Company}}.pdf`
+- Convert to PDF. If you can run commands, write the resume as HTML with print styles (A4, about 16 mm margins) and print it to PDF with headless Chrome (`google-chrome --headless --print-to-pdf=out.pdf resume.html`) or LibreOffice. In the Claude or ChatGPT apps, use the built-in document and PDF tools.
+- **Confirm it's exactly one page**, and re-read the extracted text against your accuracy constraints. Every round of edits is a chance for a wrong claim to slip in.
+- File name: `Firstname_Lastname_Resume_Company.pdf`, e.g. `Jordan_Lee_Resume_Acme.pdf`. Save it in the `applied/` folder if there is one.
 
 ## Step 10: Deliver and log
 

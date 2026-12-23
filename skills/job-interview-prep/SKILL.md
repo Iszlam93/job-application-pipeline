@@ -11,7 +11,7 @@ Replace every `{{PLACEHOLDER}}` before using this skill.
 
 - Tracker database: `{{TRACKER_DATA_SOURCE_URL}}`
 - Interviews database: `{{INTERVIEWS_DATA_SOURCE_URL}}`
-- Experience Log (optional): `{{EXPERIENCE_LOG_DATA_SOURCE_URL}}`
+- Experience Log (optional, delete this line if you don't use one): `{{EXPERIENCE_LOG_DATA_SOURCE_URL}}`
 - Salary range you'd anchor on: `{{e.g. EUR 70K to 85K base}}`
 - Your accuracy constraints: copy the list from job-resume-tailor, since an interview answer is said out loud and a wrong claim there costs more than on paper
 

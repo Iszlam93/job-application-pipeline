@@ -11,8 +11,8 @@ Replace every `{{PLACEHOLDER}}` before using this skill.
 
 - Tracker database: `{{TRACKER_DATA_SOURCE_URL}}` (e.g. `collection://...`, from the database's link)
 - Interviews database: `{{INTERVIEWS_DATA_SOURCE_URL}}`
-- Search start date: `{{SEARCH_START_DATE}}` (e.g. 2026-06-29)
-- Calendar to cross-check (optional): `{{CALENDAR_NAME}}`
+- Search start date: `{{SEARCH_START_DATE}}` (the day you started applying, e.g. 2026-06-29)
+- Calendar to cross-check (optional, delete this line if you don't use one): `{{CALENDAR_NAME}}`
 
 If the placeholders are still unfilled and the user asks to set up Notion, run **Set up Notion** below and fill them in with what you created.
 

@@ -28,8 +28,9 @@ Ask these one at a time. Short answers are fine.
 3. Languages, and the level for each
 4. The 1 to 3 kinds of role they're going for
 5. Hard knockouts: what would make them skip a role (a language they don't speak, a visa they don't have, a location, seniority)
-6. Salary range they'd anchor on
-7. **Accuracy constraints:** *"Is there anything about your history that's easy to overstate? For example a tool you only used a little, or a project you supported rather than led."*
+6. When they started applying (for the funnel). Default: today
+7. Salary range they'd anchor on
+8. **Accuracy constraints:** *"Is there anything about your history that's easy to overstate? For example a tool you only used a little, or a project you supported rather than led."*
 
 ### Step 3: Build the base resumes
 
@@ -43,15 +44,18 @@ Ask these one at a time. Short answers are fine.
 
 ### Step 4: Fill in the skills
 
-Replace every `{{PLACEHOLDER}}` in the three `SKILL.md` files with the answers from Steps 2 and 3, including the base table in job-resume-tailor (Step 6) and the accuracy constraints. When you're done, search for `{{` and confirm none are left, except the Notion links if Notion isn't set up yet.
+Replace every `{{PLACEHOLDER}}` in the three `SKILL.md` files with the answers from Steps 2 and 3, including **Your knockouts**, the base table in job-resume-tailor (Step 6) and the accuracy constraints. Delete the optional lines they don't use (Experience Log, calendar). When you're done, search for `{{` and confirm none are left, except the Notion links if Notion isn't set up yet.
 
 ### Step 5: Set up Notion
 
 1. Check whether a Notion MCP server is connected.
-2. **If not:** ask whether they use Notion. If yes, tell them to run this in their terminal, sign in when the browser opens, then restart Claude Code in the project folder:
-   ```
-   claude mcp add --transport http notion https://mcp.notion.com/mcp
-   ```
+2. **If not:** ask whether they use Notion. If yes, give them these steps:
+   1. Exit Claude Code and run this in the terminal:
+      ```
+      claude mcp add --transport http --scope user notion https://mcp.notion.com/mcp
+      ```
+   2. Start Claude Code again in the project folder, type `/mcp`, choose **notion** and sign in to Notion in the browser.
+   3. Then say *"continue the setup"*.
    If they'd rather skip Notion for now, carry on. The tracker and funnel won't work until it's connected, so say that clearly.
 3. **Once connected:** follow the **Set up Notion** section of `job-application-tracker/SKILL.md` to create the Job Application Tracker and Interviews databases. Put the new data source URLs into all three `SKILL.md` files.
 
