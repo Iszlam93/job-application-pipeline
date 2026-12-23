@@ -10,9 +10,21 @@ Searching is only half the work. After that come screening, tailoring, tracking,
 
 It's three skills and a Notion pipeline. Built and used with Claude, and tested in ChatGPT. Any AI assistant that can read instructions and connect to Notion can run it.
 
+## Fastest setup: let Claude Code do it
+
+If you have [Claude Code](https://claude.com/claude-code), paste this one line and answer its questions:
+
+```
+Set up the Job Application Pipeline for me: https://github.com/Iszlam93/job-application-pipeline. Follow SETUP.md in that repo.
+```
+
+It creates a dedicated job search project, installs the three skills, turns your current CV into base resumes, sets up Notion and runs a test on a real job posting. Around 20 minutes, mostly answering questions.
+
 ## Download
 
-**Using Claude?** Download the three skills, one click each:
+Not using Claude Code? Set it up by hand instead.
+
+**Using the Claude app?** Download the three skills, one click each:
 
 | Skill | Download |
 |---|---|
@@ -24,7 +36,7 @@ Then in Claude go to **Settings → Capabilities → Skills → Upload skill** a
 
 **Using ChatGPT or something else?** Download everything at once: click the green **Code** button at the top of this page, then **Download ZIP**. Unzip it and use the three `SKILL.md` files in the `skills` folder.
 
-Then follow [Setup](#setup-about-30-minutes-once) below.
+Then follow [Setup](#setup-by-hand-about-30-minutes-once) below.
 
 ## What it helped with
 
@@ -65,7 +77,7 @@ And in Notion:
 
 ---
 
-## Setup (about 30 minutes, once)
+## Setup by hand (about 30 minutes, once)
 
 ### 1. Create a dedicated project for your job search
 
