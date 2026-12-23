@@ -77,10 +77,10 @@ Trigger: *"Show me my funnel"*, *"how's my search going"*, *"weekly review"*.
 Query live and report this, in this order:
 
 ```
-Screened  →  Applied  →  First interview  →  Round 2  →  Final  →  Offer
+Screened  →  Applied  →  Got a reply  →  First interview  →  Round 2  →  Final  →  Offer
 ```
 
-1. **Counts and conversion at each step.** Applied = Tier ≠ Skipped and Status set. Each later stage counts Furthest Stage at that level or beyond. Each company counts once per stage.
+1. **Counts and conversion at each step.** Applied = Tier is not Skipped and Status is set. **An empty Tier counts as not skipped**: in SQL use `COALESCE("Tier",'') != 'Skipped'`, otherwise rows with no tier silently drop out. Got a reply = applied and Status is no longer Applied. Query one database at a time: querying two databases together isn't available on every Notion plan. Each later stage counts Furthest Stage at that level or beyond. Each company counts once per stage.
 2. **The weakest step.** Name it in one sentence and say what it usually means:
    - Applied → First interview low: the CV or the targeting
    - First interview → Round 2 low: the first conversation (story, motivation, fit)

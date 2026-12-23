@@ -1,7 +1,7 @@
 # How the funnel is counted
 
 ```
-Screened  →  Applied  →  First interview  →  Round 2  →  Final  →  Offer
+Screened  →  Applied  →  Got a reply  →  First interview  →  Round 2  →  Final  →  Offer
 ```
 
 Each company counts once at each stage. A stage includes everyone who got past it: if you reached a final, you're also counted in Round 2 and First interview.
@@ -9,7 +9,8 @@ Each company counts once at each stage. A stage includes everyone who got past i
 | Stage | Counted as |
 |---|---|
 | **Screened** | Every row in the Job Application Tracker |
-| **Applied** | `Tier` is not `Skipped` and `Status` is set |
+| **Applied** | `Tier` is not `Skipped` (an empty Tier counts as not skipped) and `Status` is set |
+| **Got a reply** | Applied, and `Status` is no longer `Applied` |
 | **First interview** | `Furthest Stage` is First interview, Round 2, Final or Offer |
 | **Round 2** | `Furthest Stage` is Round 2, Final or Offer |
 | **Final** | `Furthest Stage` is Final or Offer |
@@ -21,6 +22,8 @@ Each company counts once at each stage. A stage includes everyone who got past i
 
 ## Conversion rates the skill reports
 
+- **Applied → Got a reply:** how many companies answer at all. Most job seekers find well over half never reply. That's normal.
+- **Got a reply → First interview:** of the companies that answered, how many wanted to talk
 - **Applied → First interview:** is your CV getting you through the door?
 - **First interview → Round 2:** do you come across well in a first conversation?
 - **Round 2 → Final:** do you hold up on depth?
@@ -33,11 +36,16 @@ The weakest step is where to spend your time next week.
 
 The tracker skill runs these through the Notion connector in SQL mode. Replace the collection URL with your own.
 
+Two things that matter here, both found in testing:
+- **Wrap `Tier` and `Warm Route` in `COALESCE`.** Rows where you left them empty otherwise drop out of the count without any warning.
+- **Each query reads one database.** Querying two databases together isn't available on every Notion plan, so the funnel only uses the Job Application Tracker.
+
 ```sql
 -- Funnel
 SELECT
   COUNT(*) AS screened,
-  SUM(CASE WHEN "Tier" != 'Skipped' AND "Status" IS NOT NULL THEN 1 ELSE 0 END) AS applied,
+  SUM(CASE WHEN COALESCE("Tier",'') != 'Skipped' AND "Status" IS NOT NULL THEN 1 ELSE 0 END) AS applied,
+  SUM(CASE WHEN COALESCE("Tier",'') != 'Skipped' AND "Status" IS NOT NULL AND "Status" != 'Applied' THEN 1 ELSE 0 END) AS got_reply,
   SUM(CASE WHEN "Furthest Stage" IN ('First interview','Round 2','Final','Offer') THEN 1 ELSE 0 END) AS first_interview,
   SUM(CASE WHEN "Furthest Stage" IN ('Round 2','Final','Offer') THEN 1 ELSE 0 END) AS round_2,
   SUM(CASE WHEN "Furthest Stage" IN ('Final','Offer') THEN 1 ELSE 0 END) AS final,
@@ -45,11 +53,11 @@ SELECT
 FROM "collection://YOUR-TRACKER-ID"
 
 -- Warm vs cold
-SELECT "Warm Route",
-  SUM(CASE WHEN "Tier" != 'Skipped' AND "Status" IS NOT NULL THEN 1 ELSE 0 END) AS applied,
+SELECT COALESCE("Warm Route",'__NO__') AS warm,
+  SUM(CASE WHEN COALESCE("Tier",'') != 'Skipped' AND "Status" IS NOT NULL THEN 1 ELSE 0 END) AS applied,
   SUM(CASE WHEN "Furthest Stage" IN ('First interview','Round 2','Final','Offer') THEN 1 ELSE 0 END) AS interviews
 FROM "collection://YOUR-TRACKER-ID"
-GROUP BY "Warm Route"
+GROUP BY 1
 
 -- What's knocking you out
 SELECT "Rejection Category", COUNT(*) AS n
