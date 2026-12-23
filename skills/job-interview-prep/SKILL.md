@@ -7,7 +7,7 @@ description: "Prepares the user for a job interview. Use whenever they say they 
 
 ## Your setup
 
-Replace every `{{PLACEHOLDER}}` before using this skill.
+Fill in every placeholder in double curly brackets below before using this skill.
 
 - Tracker database: `{{TRACKER_DATA_SOURCE_URL}}`
 - Interviews database: `{{INTERVIEWS_DATA_SOURCE_URL}}`
@@ -33,7 +33,7 @@ Only ask outright if Notion has nothing. The stage changes everything:
 
 | Stage | What it tests |
 |---|---|
-| Recruiter screen | Motivation, logistics, salary, basic fit |
+| Recruiter screen (usually the first interview) | Motivation, logistics, salary, basic fit |
 | Hiring manager | Scope, depth, how you'd approach the first 90 days |
 | Panel / peers | Working style, collaboration, specific proof points |
 | Case / assignment | How you think: structure, judgment, clarity |
@@ -96,7 +96,7 @@ Finish with **questions to ask them** and **logistics** (format, length, who's i
 
 1. Create a page under the tracker row: `Interview Prep - Round [N] - [Stage]`, with the company and role deep dives, the Q&A and the stage layer.
 2. Append to the row's Notes: `Interview Prep: [page link] (Round [N], [Stage], [date])`. Keep earlier lines.
-3. Add or update the **Interviews** row (linked to the application, with date, round and phase, Outcome = Pending), and move **Furthest Stage** forward if this round is further than what's recorded. Never move it back.
+3. Add or update the **Interviews** row (linked to the application, with date and time, round and phase, Outcome = Pending). Round follows the order, not the stage name: the first interview is `First interview` even if it's with the hiring manager, and move **Furthest Stage** forward if this round is further than what's recorded. Never move it back.
 
 The Notion page is what makes the next round's prep possible without starting over.
 

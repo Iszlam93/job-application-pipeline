@@ -5,12 +5,12 @@ Copy this file once per base (base-a.md, base-b.md, ...). Each base should be a 
 **Headline:** `[ROLE TITLE] | [DIFFERENTIATOR] , [DIFFERENTIATOR] & [DIFFERENTIATOR]`
 *(replaced with the exact posting title when tailoring, where honest)*
 
-**Profile:**
+**Profile:** *(every fact here must also appear in your CV)*
 > [Role] with [X]+ years [doing what, for whom]. [Biggest proof point with a number.]
-> [Second proof point or what you're known for.] [How you work, e.g. hands-on with AI tools.]
+> [Second proof point or what you're known for.] [How you work, only if your CV shows it.]
 > [Languages or markets, if they're an advantage.]
 
-**Core Skills:** [Skill] • [Skill] • [Skill] • [Skill] • [Skill] • [Skill] • [Skill] • [Skill] • [Skill] • [Skill]
+**Core Skills:** [6 to 10 skills, only ones your CV shows or you can confirm. Fewer true skills beat a padded list]
 
 **[Company] | [Job title]: [Year] – [Year or Present] | [City, Country]**
 

@@ -7,7 +7,7 @@ description: "Screens a job posting and builds a tailored one-page resume. Use w
 
 ## Your setup
 
-Replace every `{{PLACEHOLDER}}` before using this skill.
+Fill in every placeholder in double curly brackets below before using this skill.
 
 - Name on the resume: `{{YOUR_NAME}}`
 - Contact line: `{{CITY, COUNTRY | EMAIL | PHONE | LINKEDIN URL}}`
@@ -86,7 +86,7 @@ For a role that genuinely blends two, start from the base that matches most of t
 
 Start from the base as written and change only what the posting needs:
 
-- **Headline:** mirror the exact job title where it's honest. Format: `JOB TITLE | THREE DIFFERENTIATORS`.
+- **Headline:** use the posting's job title only if you've done that job's core work, even under another title. Otherwise use your own title. Format: `JOB TITLE | THREE DIFFERENTIATORS`.
 - **Profile:** rewrite the middle two sentences for this role.
 - **Skills:** reorder so the posting's priorities come first.
 - **Bullets:** reorder, and swap at most two. Rewriting everything is how mistakes creep in.
@@ -114,10 +114,10 @@ Sending a strong base unchanged is fine when the fit is obvious. Twenty minutes 
 
 ## Step 9: Build and check
 
-- **One page. PDF only.** Keep the Word file as a working copy, but never deliver it.
+- **One page. PDF only.**
 - Clean, single-column, ATS-readable layout. No tables, text boxes, icons or photos.
 - Body text 10 to 11 pt. If it runs over a page, cut a bullet. Never shrink the font or the margins to make it fit.
-- Convert to PDF. If you can run commands, write the resume as HTML with print styles (A4, about 16 mm margins) and print it to PDF with headless Chrome (`google-chrome --headless --print-to-pdf=out.pdf resume.html`) or LibreOffice. In the Claude or ChatGPT apps, use the built-in document and PDF tools.
+- Convert to PDF. If you can run commands, write the resume as HTML with print styles (A4, about 16 mm margins) and print it to PDF with headless Chrome (`google-chrome --headless --no-pdf-header-footer --print-to-pdf=out.pdf resume.html`, plus `--no-sandbox` if it runs as root. Without `--no-pdf-header-footer`, Chrome prints the date and file path onto the resume) or LibreOffice. In the Claude or ChatGPT apps, use the built-in document and PDF tools.
 - **Confirm it's exactly one page**, and re-read the extracted text against your accuracy constraints. Every round of edits is a chance for a wrong claim to slip in.
 - File name: `Firstname_Lastname_Resume_Company.pdf`, e.g. `Jordan_Lee_Resume_Acme.pdf`. Save it in the `applied/` folder if there is one.
 

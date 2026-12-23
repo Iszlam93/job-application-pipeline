@@ -47,7 +47,7 @@ One row per interview (not per company).
 | Name | Title | `Company - Role`, e.g. `Acme - Product Marketing Manager` |
 | Application | Relation | Links to the Job Application Tracker row |
 | Date | Date | Include the time |
-| Round | Select | Recruiter screen, Round 2, Round 3, Final, Case / assignment |
+| Round | Select | First interview, Round 2, Round 3, Final, Case / assignment. The first interview of any kind is `First interview`, whoever runs it |
 | Phase | Text | Free text: who you met and the format, e.g. `Hiring manager + CPO, 60 min` |
 | Outcome | Select | Pending, Proceeded, Rejected, Cancelled, Offer |
 
@@ -72,4 +72,4 @@ The skills only use rows marked `Verified`.
 
 ## After setup
 
-Copy each database's link (Share → Copy link) into the **Your setup** block at the top of each skill.
+Each skill needs the database's **data source URL**, which starts with `collection://`. The normal share link won't work. Ask your assistant: *"Fetch my Job Application Tracker and Interviews databases and give me their collection:// URLs"*, then paste them into the **Your setup** block at the top of each skill.

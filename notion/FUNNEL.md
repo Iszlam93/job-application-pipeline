@@ -4,7 +4,7 @@
 Screened  →  Applied  →  Got a reply  →  First interview  →  Round 2  →  Final  →  Offer
 ```
 
-Each company counts once at each stage. A stage includes everyone who got past it: if you reached a final, you're also counted in Round 2 and First interview.
+Each application counts once at each stage (two roles at one company count as two). A stage includes everyone who got past it: if you reached a final, you're also counted in Round 2 and First interview.
 
 | Stage | Counted as |
 |---|---|
@@ -59,7 +59,13 @@ SELECT COALESCE("Warm Route",'__NO__') AS warm,
 FROM "collection://YOUR-TRACKER-ID"
 GROUP BY 1
 
--- What's knocking you out
+-- Which knockouts cost you the most roles (Knockouts is a list, so check each value)
+SELECT k.value AS knockout, COUNT(*) AS n
+FROM "collection://YOUR-TRACKER-ID", json_each("Knockouts") AS k
+WHERE "Tier" = 'Skipped'
+GROUP BY 1 ORDER BY n DESC
+
+-- Why you're being rejected
 SELECT "Rejection Category", COUNT(*) AS n
 FROM "collection://YOUR-TRACKER-ID"
 WHERE "Rejection Category" IS NOT NULL

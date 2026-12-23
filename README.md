@@ -101,11 +101,11 @@ This is the step that makes the biggest difference, so it's explained in full be
 
 ### 4. Fill in the setup block in each skill
 
-Each `SKILL.md` opens with a short **Your setup** section: your name, location, knockouts, Notion links, salary range. Replace every `{{PLACEHOLDER}}`.
+Each `SKILL.md` opens with a short **Your setup** section: your name, location, knockouts, Notion links, salary range. Fill in every placeholder in double curly brackets.
 
 ### 5. Install the skills
 
-- **Claude:** upload the three zips from [Download](#download) as skills (Settings → Capabilities → Skills → Upload skill). In Claude Code, copy the folders in `skills/` into `~/.claude/skills/`.
+- **Claude:** upload the three zips from [Download](#download) as skills (Settings → Capabilities → Skills → Upload skill). In Claude Code, copy the folders in `skills/` into `.claude/skills/` inside your job search folder (they load when you start Claude Code there), or into `~/.claude/skills/` to have them in every folder. The guided setup uses the job search folder.
 - **ChatGPT:** in your job search Project (or a custom GPT), connect Notion and add the three `SKILL.md` files as project files or paste them into the instructions.
 - **Anything else:** each `SKILL.md` is plain Markdown. Give it to your assistant as instructions.
 
@@ -157,7 +157,7 @@ The PDF is the **output**, built fresh for each application from the Markdown. I
 ## The funnel
 
 ```
-Screened  →  Applied  →  First interview  →  Round 2  →  Final  →  Offer
+Screened  →  Applied  →  Got a reply  →  First interview  →  Round 2  →  Final  →  Offer
 ```
 
 Two things built into the setup that are easy to miss:
